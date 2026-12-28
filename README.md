@@ -9,20 +9,18 @@ Data selalu mengikuti tahun berjalan secara otomatis melalui **GitHub Actions** 
 
 ## Endpoint Raw GitHub URL
 
-Ganti `<username>` dan `<repo>` dengan milikmu:
-
 - **Tahun berjalan (dinamis otomatis):**
   ```text
-  https://raw.githubusercontent.com/<username>/<repo>/main/data/latest.json
+  https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/latest.json
   ```
 - **Tahun tertentu:**
   ```text
-  https://raw.githubusercontent.com/<username>/<repo>/main/data/2026.json
-  https://raw.githubusercontent.com/<username>/<repo>/main/data/2027.json
+  https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/2026.json
+  https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/2027.json
   ```
 - **Daftar tahun yang tersedia:**
   ```text
-  https://raw.githubusercontent.com/<username>/<repo>/main/data/index.json
+  https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/index.json
   ```
 
 ## Contoh Format JSON
@@ -50,9 +48,9 @@ Ganti `<username>` dan `<repo>` dengan milikmu:
 ### JavaScript / TypeScript
 ```js
 const year = new Date().getFullYear();
-const url = `https://raw.githubusercontent.com/<username>/<repo>/main/data/${year}.json`;
+const url = `https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/${year}.json`;
 // atau selalu tahun sekarang:
-// const url = "https://raw.githubusercontent.com/<username>/<repo>/main/data/latest.json";
+// const url = "https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/latest.json";
 
 const res = await fetch(url);
 const data = await res.json();
@@ -68,7 +66,7 @@ from datetime import datetime
 import requests
 
 year = datetime.now().year
-url = f"https://raw.githubusercontent.com/<username>/<repo>/main/data/{year}.json"
+url = f"https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/{year}.json"
 data = requests.get(url, timeout=10).json()
 
 for item in data["holidays"]:
@@ -78,7 +76,7 @@ for item in data["holidays"]:
 
 ### cURL
 ```bash
-curl -s https://raw.githubusercontent.com/<username>/<repo>/main/data/latest.json
+curl -s https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/latest.json
 ```
 
 ## Cara Menambah / Memperbarui SKB 3 Menteri
