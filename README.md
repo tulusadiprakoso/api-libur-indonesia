@@ -1,11 +1,8 @@
-# API Hari Libur Indonesia (Raw GitHub URL)
+# API Hari Libur Indonesia
 
-Static JSON API untuk hari libur nasional dan cuti bersama Indonesia yang di-host langsung lewat **Raw GitHub URL**.
+Static JSON API untuk daftar **hari libur nasional** dan **cuti bersama** Indonesia yang dapat diakses langsung secara gratis tanpa API key.
 
-Data selalu mengikuti tahun berjalan secara otomatis melalui **GitHub Actions** dengan pendekatan **hybrid**:
-1. **Baseline otomatis:** Untuk tahun yang belum memiliki file override, [`scripts/generate.py`](scripts/generate.py) men-generate hari libur otomatis menggunakan library Python [`holidays`](https://pypi.org/project/holidays/).
-2. **Override resmi (SKB 3 Menteri):** Jika file `overrides/<tahun>.json` tersedia, data resmi (termasuk cuti bersama dan koreksi tanggal sidang isbat) akan dipakai untuk menggantikan atau melengkapi hasil otomatis.
-3. **Rolling tahunan:** Setiap pergantian tahun (timezone `Asia/Jakarta` / WIB), GitHub Actions memperbarui `data/latest.json`, `data/index.json`, dan menyiapkan file untuk tahun berjalan serta tahun berikutnya.
+Data diperbarui mengikuti tahun berjalan (timezone `Asia/Jakarta` / WIB) dan mengacu pada **SKB 3 Menteri** untuk tahun yang sudah resmi ditetapkan.
 
 ## Endpoint Raw GitHub URL
 
@@ -78,33 +75,3 @@ for item in data["holidays"]:
 ```bash
 curl -s https://raw.githubusercontent.com/tulusadiprakoso/api-libur-indonesia/main/data/latest.json
 ```
-
-## Cara Menambah / Memperbarui SKB 3 Menteri
-
-Buat atau edit file `overrides/<tahun>.json`. Tersedia 2 mode:
-
-- **`"mode": "replace"`** — gunakan seluruh daftar dari file override apa adanya (disarankan saat SKB 3 Menteri sudah terbit agar tidak ada duplikasi atau selisih ±1 hari dari library).
-- **`"mode": "merge"`** — tetap gunakan hasil otomatis library `holidays`, lalu tambahkan/timpa tanggal tertentu atau hapus tanggal lewat `"remove": ["YYYY-MM-DD"]`.
-
-Setelah di-push ke branch `main`, GitHub Actions akan otomatis me-regenerate file di folder `data/`.
-
-## Menjalankan Secara Lokal
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python3 scripts/generate.py
-```
-
-Untuk generate tahun tertentu (misalnya pengujian tahun otomatis tanpa override):
-
-```bash
-python3 scripts/generate.py --years 2026 2027 2028
-```
-
-## Setup di GitHub
-
-1. Inisialisasi repo dan push ke GitHub (branch `main`).
-2. Pastikan **Settings → Actions → General → Workflow permissions** mengizinkan **Read and write permissions** (sudah di-declare juga di workflow).
-3. Workflow `Update Indonesian Holidays JSON` akan jalan otomatis saat ada perubahan di `overrides/`/`scripts/`, tiap awal bulan, dan tiap **1 Januari 00:05 WIB**.
