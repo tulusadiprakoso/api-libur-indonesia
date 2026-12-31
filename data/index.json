@@ -1,10 +1,11 @@
 {
   "country": "ID",
   "timezone": "Asia/Jakarta",
-  "latest_year": 2026,
+  "latest_year": 2027,
   "latest_file": "latest.json",
   "available_years": [
     2026,
-    2027
+    2027,
+    2028
   ]
 }
